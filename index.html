@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>DOM and jQuery Demo</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin: 30px;
+    }
+    #myBox {
+      width: 200px;
+      height: 100px;
+      background: lightblue;
+      margin: 20px auto;
+      line-height: 100px;
+      border-radius: 8px;
+    }
+    #myImage {
+      width: 150px;
+      margin: 20px;
+    }
+    #dynamicArea {
+      margin-top: 20px;
+      border: 1px dashed gray;
+      padding: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1 id="title">DOM Manipulation Demo</h1>
+
+  <!-- Text box -->
+  <div id="myBox">Original Box Text</div>
+
+  <!-- Buttons -->
+  <button onclick="changeText()">Change Text</button>
+  <button onclick="changeStyle()">Change Style</button>
+  <button onclick="changeImage()">Change Image</button>
+  <button onclick="addNode()">Add Node</button>
+  <button onclick="deleteNode()">Delete Node</button>
+
+  <!-- Image -->
+  <img id="myImage" src="https://via.placeholder.com/150" alt="Placeholder">
+
+  <!-- Area for dynamic nodes -->
+  <div id="dynamicArea"></div>
+
+  <hr>
+
+  <!-- jQuery part -->
+  <h2>jQuery Section</h2>
+  <button id="jqBtn">Click me (jQuery)</button>
+
+  <form id="myForm">
+    <input type="text" name="username" placeholder="Enter name">
+    <input type="email" name="email" placeholder="Enter email">
+    <button type="submit">Submit</button>
+  </form>
+
+  <div id="formResult"></div>
+
+  <!-- jQuery CDN -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+  <script>
+    // ---- Vanilla JS DOM Operations ----
+    function changeText() {
+      document.getElementById("myBox").innerHTML = "Text changed using innerHTML!";
+    }
+
+    function changeStyle() {
+      const box = document.getElementById("myBox");
+      box.style.color = "white";
+      box.style.backgroundColor = "teal";
+      box.style.position = "relative";
+      box.style.left = "20px";
+    }
+
+    function changeImage() {
+      document.getElementById("myImage").src = "https://via.placeholder.com/150/ff0000/ffffff?text=New+Image";
+    }
+
+    function addNode() {
+      let newNode = document.createTextNode("This is a dynamically added text node.");
+      document.getElementById("dynamicArea").appendChild(newNode);
+    }
+
+    function deleteNode() {
+      let area = document.getElementById("dynamicArea");
+      if (area.firstChild) {
+        area.removeChild(area.firstChild);
+      }
+    }
+
+    // ---- jQuery Operations ----
+    $(document).ready(function() {
+      // Change button text
+      $("#jqBtn").click(function() {
+        $(this).text("Text changed with jQuery!");
+      });
+
+      // Set background image
+      $("body").css("background-image", "linear-gradient(to right, #e0f7fa, #80deea)");
+
+      // Handle form submission
+      $("#myForm").submit(function(e) {
+        e.preventDefault();
+        let username = $("input[name='username']").val();
+        let email = $("input[name='email']").val();
+        $("#formResult").html(`<strong>Form Data:</strong> ${username}, ${email}`);
+      });
+
+      // Add attribute
+      $("#myImage").attr("alt", "Updated Image with jQuery");
+    });
+  </script>
+</body>
+</html>
